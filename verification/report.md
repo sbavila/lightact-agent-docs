@@ -3,21 +3,21 @@
 Made by `scripts/verify-digests.py`. Each digest statement was checked against the manual page it cites.
 A flag means a person or an agent should read the statement against the page. It does not mean the digest is wrong.
 
-- Date: 2026-11-18
+- Date: 2026-12-07
 - Model: jev-1.14.0 (TypeSafe Jev)
 - Flag rule: verdict other than `supports`, or confidence below 0.80
-- Statements checked: 1880
-- Supported: 1720
-- Flagged: 160 (contradicts 9, not mentioned 58, supports with low confidence 93, cited page missing 0)
-- To read: 0. Read before and accepted (see `reviewed.json`): 160
-- Lines not checked: Unclear note 125, opening summary or closing section 274
-- This run: 0 requests, 0 input tokens, 2178 of 2178 checks answered from the cache
+- Statements checked: 1946
+- Supported: 1782
+- Flagged: 164 (contradicts 10, not mentioned 62, supports with low confidence 92, cited page missing 0)
+- To read: 0. Read before and accepted (see `reviewed.json`): 164
+- Lines not checked: Unclear note 131, opening summary or closing section 283
+- This run: 0 requests, 0 input tokens, 2273 of 2273 checks answered from the cache
 
 ## Counts per digest
 
 | Digest | Statements | Supported | Flagged | To read | Contradicts | Not mentioned | Low confidence | Page missing |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| api.md | 287 | 232 | 55 | 0 | 4 | 21 | 30 | 0 |
+| api.md | 316 | 259 | 57 | 0 | 5 | 24 | 28 | 0 |
 | assets.md | 39 | 37 | 2 | 0 | 1 | 0 | 1 | 0 |
 | content-mapping.md | 25 | 24 | 1 | 0 | 0 | 0 | 1 | 0 |
 | dmx.md | 66 | 62 | 4 | 0 | 0 | 0 | 4 | 0 |
@@ -34,7 +34,7 @@ A flag means a person or an agent should read the statement against the page. It
 | projection-mapping.md | 73 | 71 | 2 | 0 | 0 | 0 | 2 | 0 |
 | quick-start.md | 97 | 94 | 3 | 0 | 0 | 1 | 2 | 0 |
 | real-time-content-playback.md | 52 | 49 | 3 | 0 | 0 | 1 | 2 | 0 |
-| release-changelogs.md | 225 | 199 | 26 | 0 | 2 | 8 | 16 | 0 |
+| release-changelogs.md | 262 | 234 | 28 | 0 | 2 | 9 | 17 | 0 |
 | timelines.md | 57 | 56 | 1 | 0 | 1 | 0 | 0 | 0 |
 | transitioning-to-lightact-from-other-media-servers.md | 37 | 36 | 1 | 0 | 1 | 0 | 0 | 0 |
 | video-playback.md | 58 | 57 | 1 | 0 | 0 | 0 | 1 | 0 |
@@ -51,171 +51,177 @@ A reviewer read these against the page and found the digest correct. They come b
 
 ### digests/api.md
 
-- `digests/api.md:16` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.77. Key: `155540b89d72fe8b`
-  > Name on the page: "LightAct4 Public API v1 Reference Manual".
-  Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:45` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.73. Key: `678634bc0e9b2d10`
-  > 38 methods, plus 3 alias names (`output.get`, `output.set`, `variable.update`).
-  Reviewer: Counted on the page: 38 methods and the 3 alias names.
-- `digests/api.md:49` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.19. Key: `7755a59bfc3a5803`
+- `digests/api.md:45` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.61. Key: `ad822aaa78969833`
+  > 40 methods, plus 3 alias names (`output.get`, `output.set`, `variable.update`).
+  Reviewer: Counted on the page: 40 method headings, with `variable.set / variable.update` counted once. `output.get` and `output.set` are named as aliases; `variable.update` is the second name in the slash heading.
+- `digests/api.md:49` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.16. Key: `e8958554a5c882fc`
   > Method: `system.hello`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:50` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.16. Key: `877cd176bf7803aa`
+- `digests/api.md:50` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.20. Key: `24dba4493c3fa0af`
   > Method: `system.ping`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:51` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.20. Key: `c014abbc8fd43ae8`
+- `digests/api.md:51` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.14. Key: `0f10b9be494fd8c8`
   > Method: `system.performance`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:52` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.22. Key: `9cd9982d6bd5666c`
+- `digests/api.md:52` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.11. Key: `78e9aa72e43d01ad`
   > Method: `system.describe`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:53` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.20. Key: `ff611f5cf26ef7f9`
+- `digests/api.md:53` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.19. Key: `33d165ea746717ed`
   > Method: `project.getInfo`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:55` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.24. Key: `82d617f20e88a3ea`
+- `digests/api.md:55` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.24. Key: `2965a4278d1bceaa`
   > Method: `timeline.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:56` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `af19ab7c3be0aa30`
+- `digests/api.md:58` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `29de7d9b5b26306a`
   > Method: `timeline.play`; Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:57` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `0cf1a7ae9c592e23`
+- `digests/api.md:59` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.77. Key: `f5571421a4736263`
   > Method: `timeline.pause`; Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:58` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `87d264634ded3aeb`
-  > Method: `timeline.stop`; Marker on the page: none; Supports Undo: not marked
-  Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:59` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.68. Key: `271c0392aff11003`
+- `digests/api.md:61` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `445ae7bdf2c80339`
   > Method: `timeline.seek`; Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:60` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.58. Key: `f81791be711ff67b`
+- `digests/api.md:62` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.66. Key: `ba22479f77ef4489`
   > Method: `timeline.gotoLandmark`; Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:61` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.24. Key: `d45733a963cdae7f`
+- `digests/api.md:63` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.19. Key: `00b38b1f5de56a8a`
   > Method: `section.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:64` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.77. Key: `5d144deffd7fcd0b`
-  > Method: `section.delete`; Marker on the page: Mutates state; Supports Undo: not marked
-  Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:65` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.68. Key: `5a3aae7f8df41274`
+- `digests/api.md:67` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `0c5265fc74345665`
   > Method: `section.trigger`; Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:66` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.26. Key: `7795b45035d9a661`
+- `digests/api.md:68` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.10. Key: `fd04bf01ca691ab9`
   > Method: `layer.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:69` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.73. Key: `5226bfd77e6206ca`
-  > Method: `layer.delete`; Marker on the page: Mutates state; Supports Undo: not marked
+- `digests/api.md:70` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.66. Key: `2fb5dd6714799ae3`
+  > Method: `layer.update`; Marker on the page: Mutates state; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:70` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.14. Key: `6a6564c7f2f0f200`
+- `digests/api.md:72` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.22. Key: `d6b22d906e2c3f97`
   > Method: `marker.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:72` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `4a98c0a06f06b0ea`
-  > Method: `marker.update`; Marker on the page: Mutates state; Supports Undo: not marked
-  Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:73` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.37. Key: `12df34eea9d6d80f`
+- `digests/api.md:75` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.53. Key: `4b1f7205f3f5286f`
   > Method: `marker.delete`; Marker on the page: Mutates state; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:74` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.24. Key: `9bd6072315ab8a30`
+- `digests/api.md:76` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.56. Key: `100033de927407aa`
   > Method: `projector.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:76` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `246aed70e16829e0`
+- `digests/api.md:77` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.38. Key: `f16fbe368241bc76`
+  > Method: `projector.create`; Marker on the page: Mutates state; Supports Undo: not marked
+  Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
+- `digests/api.md:78` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.26. Key: `ac71e84baa2d4582`
   > Method: `projector.update`; Marker on the page: Mutates state; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:78` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.58. Key: `5951782180fa19c4`
+- `digests/api.md:79` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.31. Key: `f7340d1aeeb3b010`
+  > Method: `projector.delete`; Marker on the page: Mutates state; Supports Undo: not marked
+  Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
+- `digests/api.md:80` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.50. Key: `8f784be7f1421aea`
   > Method: `output.getMaster` (alias `output.get`); Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:79` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.20. Key: `04b196a8bb034982`
+- `digests/api.md:81` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.18. Key: `203c5e70d859ec2a`
   > Method: `output.setMaster` (alias `output.set`); Marker on the page: none; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:80` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.48. Key: `19cc63c64125785d`
+- `digests/api.md:82` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.46. Key: `62016a251c93de8a`
   > Method: `variable.list`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:81` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.56. Key: `48bfbccf709022ca`
+- `digests/api.md:83` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.58. Key: `4c2f1e9c15bcf0e4`
   > Method: `variable.get`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:82` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.30. Key: `28c9cc170560e2f8`
+- `digests/api.md:84` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.18. Key: `a26cbabc213675c8`
   > Method: `variable.set` / `variable.update`; Marker on the page: Mutates state; Supports Undo: not marked
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:83` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.38. Key: `2f996c68028d527b`
+- `digests/api.md:85` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.25. Key: `2a9e78129435078f`
   > Method: `undo.undo`; Marker on the page: none; Supports Undo: n/a
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:84` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.34. Key: `d0c4d8c860fe24c1`
+- `digests/api.md:86` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.42. Key: `ad7a0c34c65a0ee9`
   > Method: `undo.redo`; Marker on the page: none; Supports Undo: n/a
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:85` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.53. Key: `051a6f304fa29477`
+- `digests/api.md:87` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.56. Key: `dbb1865ec24aa56e`
   > Method: `subscribe`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:86` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.53. Key: `3ae1feaad78a0f3e`
+- `digests/api.md:88` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.60. Key: `447b4f139bdb84ad`
   > Method: `unsubscribe`; Marker on the page: none; Supports Undo: no
   Reviewer: Read against the page: the marker next to this method is as stated. The Undo column is the digest's own reading of the markers.
-- `digests/api.md:113` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.66. Key: `717dc9185d3e815c`
+- `digests/api.md:90` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.43. Key: `a6cc804f98695dd3`
+  > Methods marked as supporting Undo: exactly five, `timeline.create`, `timeline.delete`, `section.create`, `layer.create`, `marker.create`. `timeline.delete` is the only delete with the Undo marker. No update, no other delete, no projector method and no variable method carries it.
+  Reviewer: Read against the page: exactly these five carry the Undo marker, and `timeline.delete` is the only delete among them.
+- `digests/api.md:108` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `347ce5905f133b74`
+  > Parameters: none documented.
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:115` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.60. Key: `57a1360e31698c10`
   > The description mentions FPS, frame time, process RAM usage, total and available system RAM. It does not mention `ramPeakMb`, which only appears in the example.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:233` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `2657a18a47202e9b`
+- `digests/api.md:216` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.68. Key: `60f1b8c1bad9c1a4`
+  > Note: the timeline methods that take a timeline name the parameter `id`. Section, layer and marker methods name it `timelineId`.
+  Reviewer: Read against the page: play, pause, stop, seek, gotoLandmark and delete use `id`; section, layer and marker methods use `timelineId`.
+- `digests/api.md:264` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.56. Key: `de268f2296bb8cd6`
   > Response: `{}`. No `timelineId` parameter, so the page gives no way to move a section to another timeline.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:350` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.73. Key: `8c021c403d894af2`
-  > Response: bare array. Each item: `id` (int), `name` (string), `position` (`[x,y,z]` meters), `rotation` (`[pan,tilt,roll]` degrees), `resolution` (`[width,height]` pixels), `throwRatio` (float), `lensShift` (`[shiftH,shiftV]`), `parentId` (int or `null`).
+- `digests/api.md:310` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.70. Key: `c73be742360268cc`
+  > Parameter: `template`; Type: `string`; Required: Optional; Description: Absolute path to a layer template file (`.lay`). The layer is built from the template, then placed at `start`/`end` on lane 0.
+  Reviewer: Read against the page: the table row is as stated.
+- `digests/api.md:389` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.42. Key: `49151d28a0b714c7`
+  > **`projector.create`**: creates a new projector in the scene. Mutates state. Not marked as supporting Undo.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:377` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.66. Key: `f7a11646aac79582`
-  > Parameter: `throwRatio`; Type: `float`; Required: Optional; Description: Lens throw ratio
-  Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:380` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.60. Key: `1947164e71649171`
+- `digests/api.md:420` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.50. Key: `d9337ac217149604`
   > Response: `{}`. `parentId` cannot be changed through the documented parameters.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:407` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `2590395727393f6e`
+- `digests/api.md:447` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `e5344dd13466b8ef`
   > Not marked "Mutates state" on the page, although it changes output.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:425` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `563e8fa022924bb7`
+- `digests/api.md:465` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.77. Key: `c2f03425bbb43745`
   > Variables Query response: bare array of `{id (int), name (string), type (string), value}`. Examples: `{"id":10,"name":"MasterFader","type":"float","value":"1.0"}` and `{"id":101,"name":"LayerOpacity","type":"float","value":"0.9"}`. Note `value` is a JSON string here even for type `float`.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:444` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `bd8ed1e21f3298e0`
+- `digests/api.md:484` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `8bb9a35c93bfc703`
   > Single string: `{"method":"variable.update","params":{"id":10,"value":"Welcome to Stage A"}}`
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:447` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `bfa8ba823d7a7352`
+- `digests/api.md:487` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.77. Key: `4371fa3aba0caee5`
   > The page writes the two names with a slash and uses both in examples, with the same parameters. It does not describe any difference between them.
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:469` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.66. Key: `d296c53848c9d88e`
+- `digests/api.md:509` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.53. Key: `9cd00a515f253213`
   > Parameter: `ids`; Type: `array`; Required: Optional; Description: Specific object IDs to monitor (empty or omitted monitors all)
   Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:483` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.96. Key: `c67c64acfa77e4e7`
+- `digests/api.md:523` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.96. Key: `3a53772791ce9c19`
   > There is no topic for sections, markers, projectors or project changes.
-  Reviewer: Read against the page: the digest line is correct.
-- `digests/api.md:509` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.49. Key: `fd3bfecb16e21f3a`
+  Reviewer: Read against the page: the five topics are variable.changed, timeline.state, timeline.time, output.changed and layer.changed. The digest line is correct.
+- `digests/api.md:549` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.48. Key: `48beb2f66b30a619`
   > ID overlap: `variable.list` shows variable `LayerOpacity` with ID `101` inside layer container `100`, while `layer.create` returns a new layer with ID `101`. The page does not say whether variable IDs and object IDs share one number space. `variable.list` resolving `id > 0` as "Layer, else Projector" implies layer and projector IDs do not collide, but that is not stated either.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:510` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.35. Key: `a0158ed9e85d169f`
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:550` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.50. Key: `d16ea3e1872ac15f`
   > Required flags that are not really optional: `section.trigger` lists `id` and `name` both as Optional but needs one of them. `variable.set` lists `id`, `value` and `values` all as Optional but needs either `id` + `value` or `values`.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:511` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.20. Key: `d2b09422878a2a61`
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:551` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.10. Key: `4d05c18156336e09`
   > Mutation markers: `output.setMaster`, all `timeline.*` transport methods, `section.trigger` and `undo.*` carry no "Mutates state" marker even though they change state. The `system.describe` example shows `timeline.play` with `"mutates":false`. What counts as "mutates" is not defined.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:513` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.34. Key: `f709713c1c197659`
-  > Request `id` values are reused across examples for different methods (6 for `project.save` and `timeline.list`; 16 for `section.trigger` and `layer.list`; 20 for `marker.list` and `projector.list`; 21 for `marker.create` and `projector.create`; 22 for `marker.update`, `projector.update` and `projector.delete`; 23 for `marker.delete`, `output.getMaster` and `variable.list`; 24 for `output.setMaster` and `variable.list`; 28 for `variable.update` and `undo.undo`; 29 for `variable.set` and `undo.redo`). The three `variable.set` requests use ids 27, 28, 29 but only one response (id 27) is shown. These are client-chosen numbers, so this is harmless, but do not read meaning into them.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:515` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `1d5b0a5f8b4432e2`
-  > Omitted timeline means different things: in the `*.list` methods "0 or omitted" lists everything across all timelines; in create and trigger methods omitted means the active timeline.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:516` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.37. Key: `d88f76b9e0059c64`
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:552` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.31. Key: `782a6e1d4e3d74ba`
+  > Undo coverage: five methods are marked "supports Undo": `timeline.create`, `timeline.delete`, `section.create`, `layer.create` and `marker.create`. `projector.create`, every update and the section, layer, marker and projector deletes are marked "Mutates state" only. The page does not say whether `undo.undo` reverts those.
+  Reviewer: Read against the page: the five markers and the Mutates-only methods are as stated.
+- `digests/api.md:553` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.38. Key: `315a37be5b503971`
+  > Request `id` values are reused across examples for different methods (6 for `project.save`, `timeline.list`, `timeline.create` and `timeline.delete`; 16 for `section.trigger` and `layer.list`; 20 for `marker.list` and `projector.list`; 21 for `marker.create` and `projector.create`; 22 for `marker.update`, `projector.update` and `projector.delete`; 23 for `marker.delete`, `output.getMaster` and `variable.list`; 24 for `output.setMaster` and `variable.list`; 28 for `variable.update` and `undo.undo`; 29 for `variable.set` and `undo.redo`). The three `variable.set` requests use ids 27, 28, 29 but only one response (id 27) is shown. These are client-chosen numbers, so this is harmless, but do not read meaning into them.
+  Reviewer: Read against the page: every request id listed is as stated, including 6 on the two new timeline methods.
+- `digests/api.md:554` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `2622397fb8d14a5b`
+  > Timeline parameter naming: the `timeline.*` methods that act on an existing timeline call it `id`; `section.*`, `layer.*` and `marker.*` call it `timelineId`. `timeline.create` takes no timeline ID, only an optional `groupId`.
+  Reviewer: Read against the page: play, pause, stop, seek, gotoLandmark and delete take `id`; `timeline.create` takes only `name` and `groupId`.
+- `digests/api.md:556` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.38. Key: `2be5e035732f4b9a`
   > Parameter tables: `system.performance` has an explicit "none" table. `system.ping`, `system.describe`, `project.getInfo`, `timeline.list`, `projector.list`, `output.getMaster`, `undo.undo` and `undo.redo` have no table at all.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:519` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.58. Key: `4a9b737a3cc52e60`
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:559` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.64. Key: `f625437472c95bdf`
   > Play states: the Timelines UI has Play, Play and pause, Play and loop, Pause and Stop. The API documents only `timeline.play`, `timeline.pause` and `timeline.stop`.
-  Reviewer: The API part is on the page. The Timelines play states are on docs/timelines/overview.md.
-- `digests/api.md:520` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.61. Key: `f24072315be3ebef`
-  > `projector.list` returns `parentId` and `projector.create` accepts it, but `projector.update` does not list it.
-  Reviewer: The digest's own cross-check of the page's examples. Each part was confirmed on the page.
-- `digests/api.md:524` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.16. Key: `1487a61a5ebe9eaa`
+  Reviewer: The UI play states come from the timelines overview page, not this page. The API page has only play, pause and stop. The digest line is correct.
+- `digests/api.md:563` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.43. Key: `4691c2c52815c3b9`
+  > Default timeline wording: `timeline.create` defaults to the group of the "focused timeline"; every other method that defaults says "active timeline".
+  Reviewer: Read against the page: `timeline.create` says focused timeline; the other defaults say active timeline.
+- `digests/api.md:567` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.16. Key: `efb76632e7b342e5`
   > No methods for assets, canvases, Canvas Maps, throwers, video screens or other Viewport objects, Output Maps, LightNet, devices, DMX, OSC or MIDI.
-  Reviewer: A statement that the page leaves something out. Confirmed: nothing on the page covers it.
-- `digests/api.md:525` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.46. Key: `a0e9aa1499748630`
-  > No methods to create, rename or delete timelines or timeline groups, or to set the Speed multiplier.
-  Reviewer: A statement that the page leaves something out. Confirmed: nothing on the page covers it.
-- `digests/api.md:526` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.79. Key: `78b74f223b8e547d`
-  > No way to read or set a layer's content, template or mapping other than through its variables.
-  Reviewer: A statement that the page leaves something out. Confirmed: nothing on the page covers it.
-- `digests/api.md:527` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.38. Key: `9488801c6ab7c063`
+  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:568` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.25. Key: `485d4275263e3fd3`
+  > No method to rename a timeline or set its duration, to list, create, rename or delete timeline groups, or to set the Speed multiplier.
+  Reviewer: Read against the page: there is no timeline update method, no timeline group method and no speed parameter.
+- `digests/api.md:569` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.85. Key: `0817911e607e601f`
+  > A layer's template can be chosen only when the layer is created (`layer.create` with `template`). No method reports which template a layer was built from, and no method reads or sets a layer's content or mapping directly. The only documented route into a layer is its variables, and `variable.set` lists only `float`, `int`, `bool` and `string` values.
+  Reviewer: Read against the page: `template` appears only on `layer.create`; no layer method has a content or mapping field; `variable.set` lists float, int, bool and string.
+- `digests/api.md:570` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.34. Key: `ba55f74e36e303f1`
   > No authentication, permissions, rate limits (other than `maxRate` on subscriptions) or error code list.
-  Reviewer: A statement that the page leaves something out. Confirmed: nothing on the page covers it.
+  Reviewer: Read against the page: the digest line is correct.
 
 ### digests/assets.md
 
@@ -486,76 +492,82 @@ A reviewer read these against the page and found the digest correct. They come b
 - `digests/release-changelogs.md:19` cites `docs/release-changelogs/how-are-changelogs-generated.md`. Verdict: not mentioned. Confidence: 0.56. Key: `1fb45d03bb90bc86`
   > Generated semi-automatically from the LightAct 4 Jira project, grouped by Epic. Tickets outside any Epic are listed at the end (the build pages head that part "Other Upgrades").
   Reviewer: Correct. The name Other Upgrades comes from the build pages, not this page.
-- `digests/release-changelogs.md:34` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.0.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: contradicts. Confidence: 0.22. Key: `cc1e25bad382db54`
+- `digests/release-changelogs.md:32` cites `docs/release-changelogs/lightact-4.18/lightact-4.18.b1.md`. Verdict: not mentioned. Confidence: 0.38. Key: `cf5391b5c6035ff9`
+  > 4.18.B1 is the only 4.18 build page. Every ticket on it has Status "Done".
+  Reviewer: Read against both pages: the 4.18 index links only 4.18.B1, and all 36 tickets on the B1 page have Status Done.
+- `digests/release-changelogs.md:48` cites `docs/release-changelogs/lightact-4.18/lightact-4.18.b1.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `7ce2690df85368eb`
+  > LA4-7183 [B1]: ticket "Remove Connection With Alt Drag". The text only says "Enhanced viewport drag-and-drop behavior."
+  Reviewer: Read against the page: the ticket title and its one sentence are as stated.
+- `digests/release-changelogs.md:94` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.0.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: contradicts. Confidence: 0.22. Key: `cc1e25bad382db54`
   > No ticket repeats across the three pages; 4.17 is the sum of all three.
   Reviewer: Checked by listing the ticket numbers on each build page: none repeats.
-- `digests/release-changelogs.md:38` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: contradicts. Confidence: 0.25. Key: `394b37fd27b11477`
+- `digests/release-changelogs.md:98` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: contradicts. Confidence: 0.25. Key: `394b37fd27b11477`
   > LA4-7357, LA4-6920 [B1]: two defaults. Project Settings holds the project-wide default crossfade and duration, used only for newly created timelines. Timeline Properties holds a timeline default, used only for newly created sections on that timeline. Neither changes existing timelines or sections.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:83` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`. Verdict: not mentioned. Confidence: 0.67. Key: `94aeb71846a9f52b`
+- `digests/release-changelogs.md:143` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`. Verdict: not mentioned. Confidence: 0.67. Key: `94aeb71846a9f52b`
   > LA4-3752 [B1]: Shared Memory Handle size and Name are editable (ticket "UE Data Handle Size"). LA4-7427 [RC1]: TouchDesigner features lose the Beta label.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:90` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: not mentioned. Confidence: 0.83. Key: `6897709be05ff109`
+- `digests/release-changelogs.md:150` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: not mentioned. Confidence: 0.83. Key: `6897709be05ff109`
   > LA4-7503 [RC1]: NDI accepts interlaced and progressive inputs; NDI Sender nodes output audio. LA4-7364 [B1]: NDI SDK 6.3.2.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:111` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.0.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `8c6e76c15474842c`
+- `digests/release-changelogs.md:171` cites `docs/release-changelogs/lightact-4.17/lightact-4.17.0.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.rc1.md`, `docs/release-changelogs/lightact-4.17/lightact-4.17.b1.md`. Verdict: supports, low confidence. Confidence: 0.74. Key: `8c6e76c15474842c`
   > Shortcuts confirmed by fixes: Shift+F is Look at Target (LA4-7307); Ctrl+Shift+G in the Objects window puts the selection under one Null (LA4-7575).
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:123` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.0.md`. Verdict: supports, low confidence. Confidence: 0.68. Key: `35c1e4be7f15263e`
+- `digests/release-changelogs.md:183` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.0.md`. Verdict: supports, low confidence. Confidence: 0.68. Key: `35c1e4be7f15263e`
   > 10 August 2026, 1 upgrade.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:126` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.4.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.3.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.2.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.0.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.rc1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: not mentioned. Confidence: 0.72. Key: `186d8a862b1bcf49`
+- `digests/release-changelogs.md:186` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.4.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.3.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.2.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.0.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.rc1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: not mentioned. Confidence: 0.72. Key: `186d8a862b1bcf49`
   > Carried over: LA4-7034 (right-click a locked layer, single option "Unlock") is in 4.16.B1 and was already in 4.15.2.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:135` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`. Verdict: supports, low confidence. Confidence: 0.22. Key: `af5dcdc0a3d8e9e8`
+- `digests/release-changelogs.md:195` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`. Verdict: supports, low confidence. Confidence: 0.22. Key: `af5dcdc0a3d8e9e8`
   > LA4-7229 [1]: previous-cue logic while playing: within n seconds after a cue, jump two cues back; otherwise jump to the nearest cue before the current time. (n is not stated here; 4.17 calls it the one-second jump threshold.)
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:143` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `e1e4b91293c0785e`
+- `digests/release-changelogs.md:203` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `e1e4b91293c0785e`
   > LA4-6886 [B1]: Audio In device node gets a Volume control (clipped audio stopped LTC parsing). Order: "Parse LTC", "Min consecutive frames", "Timecode offset".
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:161` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.72. Key: `71ddbbd331025e66`
+- `digests/release-changelogs.md:221` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.72. Key: `71ddbbd331025e66`
   > LA4-6931 [B1]: Iris 2.0, calibration rebuilt; can output a point cloud of the projection object to verify the 3D model. No detail given.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:172` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.2.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `061e95e7119b9bbc`
+- `digests/release-changelogs.md:232` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.1.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.2.md`, `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `061e95e7119b9bbc`
   > LA4-7228 [1], LA4-7318 [2]: a layer spanning both sections of a crossfade (Dip/Hold) is rendered to a texture on the source side and reused on the destination so the background stays continuous. LA4-6984 [B1]: crossfades work across different tracks.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:177` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.25. Key: `63a4874099492258`
+- `digests/release-changelogs.md:237` cites `docs/release-changelogs/lightact-4.16/lightact-4.16.b1.md`. Verdict: supports, low confidence. Confidence: 0.25. Key: `63a4874099492258`
   > LA4-6641 [B1]: Collection dropdown lists up to 255 collections (was 15), matching the Index Manager. LA4-6989: right-click "Remove" on a single missing asset or collection.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:192` cites `docs/release-changelogs/lightact-4.15/lightact-4.15.2.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.1.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.0.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.b1.md`. Verdict: supports, low confidence. Confidence: 0.20. Key: `60e10e5d9e7e0705`
+- `digests/release-changelogs.md:252` cites `docs/release-changelogs/lightact-4.15/lightact-4.15.2.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.1.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.0.md`, `docs/release-changelogs/lightact-4.15/lightact-4.15.b1.md`. Verdict: supports, low confidence. Confidence: 0.20. Key: `60e10e5d9e7e0705`
   > No ticket repeats inside 4.15.
   Reviewer: Checked by listing the ticket numbers on each build page: none repeats.
-- `digests/release-changelogs.md:216` cites `docs/release-changelogs/lightact-4.15/lightact-4.15.b1.md`. Verdict: not mentioned. Confidence: 0.60. Key: `e1a1702e1ad1029a`
+- `digests/release-changelogs.md:276` cites `docs/release-changelogs/lightact-4.15/lightact-4.15.b1.md`. Verdict: not mentioned. Confidence: 0.60. Key: `e1a1702e1ad1029a`
   > LA4-6900 [B1]: Project settings "Default section crossfade time" beside "Default layer crossfade time", each with "Apply to all existing". (Layer crossfade is removed in 4.17.)
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:231` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.0.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `51fb4e7deb97cac8`
+- `digests/release-changelogs.md:291` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.0.md`. Verdict: supports, low confidence. Confidence: 0.79. Key: `51fb4e7deb97cac8`
   > 21 April 2026, 1 Epic, 3 upgrades.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:232` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.rc2.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `00a5ada81646cb4c`
+- `digests/release-changelogs.md:292` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.rc2.md`. Verdict: supports, low confidence. Confidence: 0.52. Key: `00a5ada81646cb4c`
   > 27 March 2026, 2 upgrades.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:233` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.rc1.md`. Verdict: supports, low confidence. Confidence: 0.62. Key: `c34e2c15262f1a0b`
+- `digests/release-changelogs.md:293` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.rc1.md`. Verdict: supports, low confidence. Confidence: 0.62. Key: `c34e2c15262f1a0b`
   > 26 March 2026, 2 Epics, 8 upgrades, mostly mapping and workspace crash fixes.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:246` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.1.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.0.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.rc2.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.rc1.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.b1.md`. Verdict: supports, low confidence. Confidence: 0.67. Key: `d22bc125cf010c06`
+- `digests/release-changelogs.md:306` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.1.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.0.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.rc2.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.rc1.md`, `docs/release-changelogs/lightact-4.14/lightact-4.14.b1.md`. Verdict: supports, low confidence. Confidence: 0.67. Key: `d22bc125cf010c06`
   > LA4-5772: "Duplicate multiple" makes an array of subareas. LA4-6660: right-click menu: Add to output/objects, Unmap from outputs/objects, Duplicate, Duplicate multiple, Delete. LA4-5776: unmap options reduced to "Unmap from objects" (CanvasMaps) and "Unmap from outputs" (OutputMaps).
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:266` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.b1.md`. Verdict: supports, low confidence. Confidence: 0.53. Key: `52799a9c1a462a9d`
+- `digests/release-changelogs.md:326` cites `docs/release-changelogs/lightact-4.14/lightact-4.14.b1.md`. Verdict: supports, low confidence. Confidence: 0.53. Key: `52799a9c1a462a9d`
   > LA4-6638 [B1]: Timeline properties "Elements" panel (below DMX) lists sections, markers, layers. Columns: Trigger, Time Point, Position, Type, Update. Active items green, others "Inactive". Enter jumps to the top result.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:286` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.1.md`. Verdict: supports, low confidence. Confidence: 0.58. Key: `808ed6c4195a1498`
+- `digests/release-changelogs.md:346` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.1.md`. Verdict: supports, low confidence. Confidence: 0.58. Key: `808ed6c4195a1498`
   > 01 February 2026, 3 upgrades.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:291` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.4.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.3.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.2.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.0.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13-rc1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`. Verdict: not mentioned. Confidence: 0.67. Key: `e4122f9adfa2efb4`
+- `digests/release-changelogs.md:351` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.4.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.3.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.2.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.0.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13-rc1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`. Verdict: not mentioned. Confidence: 0.67. Key: `e4122f9adfa2efb4`
   > Carried over: LA4-6137 (LightSync no longer drops machines from the session prematurely, status Testing) is in B1 and B2. LA4-6481 and LA4-6482 are the same node (6482 is the 4.12 backport).
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:315` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`. Verdict: not mentioned. Confidence: 0.74. Key: `bd477b1ff2f824c0`
+- `digests/release-changelogs.md:375` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`. Verdict: not mentioned. Confidence: 0.74. Key: `bd477b1ff2f824c0`
   > LA4-6343, LA4-3781, LA4-6342 [B2]: Timeline "Cross-fade time [s]"; Section and Layer dropdowns Inherit or Fade. Crossfade time comes from the destination (section or layer) only, never combined. Superseded in 4.14 and 4.17.
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:353` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `e792e3227b644ac2`
+- `digests/release-changelogs.md:413` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `e792e3227b644ac2`
   > New [B1]: "Run on Shutdown" (LA4-5767), absolute value (LA4-5580), "Texture Vignette" (LA4-6171), JSON Parser and Packager (LA4-5706), Expression with dynamic float inputs (LA4-5634), "Set DMX Out State", a boolean toggling "Send DMX" in the DMX Out window (LA4-6481).
   Reviewer: Read against the ticket text on the cited build page: correct.
-- `digests/release-changelogs.md:356` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`. Verdict: not mentioned. Confidence: 0.68. Key: `d0937f1b3de95b53`
+- `digests/release-changelogs.md:416` cites `docs/release-changelogs/lightact-4.13/lightact-4.13.b1.md`, `docs/release-changelogs/lightact-4.13/lightact-4.13.b2.md`. Verdict: not mentioned. Confidence: 0.68. Key: `d0937f1b3de95b53`
   > LA4-6070 [B1]: "Restore to default" for unconnected inputs in variable groups. LA4-6476 [B2]: watches on dropdown integers show "label [value]". LA4-6496 [B2]: "Undo Stack" viewer under Redo.
   Reviewer: Read against the ticket text on the cited build page: correct.
 
