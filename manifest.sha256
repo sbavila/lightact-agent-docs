@@ -1,4 +1,4 @@
-1f9a2922a08d0aa086af2dc9ea4358a38040f8e0aa119d79fbe01ac90c4f498a  ./api/lightact-api.md
+bf53f2a8dbb3e702f393f78fff495f5c55bba1090d910064279eb0e42e0855a8  ./api/lightact-api.md
 25e0d9012f814fabf89d665fd1f6551b677cd460d65b9278b9cbf128d06be047  ./assets/3d-model.md
 101538f392acc4d3f9c21cdbd85a247c3009d1ac5ec48c3028092eed1cc8f312  ./assets/3d-model/uv-mapping-of-3d-models.md
 928e606a3c30e25a86b49d9feed52d234cd6e85609be106fcb00575162069fc7  ./assets/asset-ingestion-management.md
@@ -534,6 +534,8 @@ d7a52ac01786ac12c68cf46657f6050664b192c67bdc7f2c1bd33628f3303022  ./release-chan
 d68c8536f09ad0b8e08303e60696af8b77862a40bfab87bfafdfec4a2ef9552d  ./release-changelogs/lightact-4.17/lightact-4.17.0.md
 c48f4af7c9830e0029ae45a2065e9c2fc16cbe0e00bcacd3c062c36ca3a700fe  ./release-changelogs/lightact-4.17/lightact-4.17.b1.md
 80bd559e2366553eb4bb61b36b87c95cf60c00397dc6f0903e8517750e66560b  ./release-changelogs/lightact-4.17/lightact-4.17.rc1.md
+f91c19bfcfea5b10002b1318e075703f93cae3889a1efbfbf44428c001489c6f  ./release-changelogs/lightact-4.18.md
+26bbe7f0064bfc30c9ef4c95df77e8c62446cfc460efcf9b5426100861f8d39a  ./release-changelogs/lightact-4.18/lightact-4.18.b1.md
 ac3e03a5deffbb94a1e00ae3c0716c0739164d3d766efd8f42de8eb59b5695ce  ./timelines/cue-list.md
 18783afffec221b6148ea24bf7d24afbcef4b30ae80b9b2765ccbee7a4a306e7  ./timelines/overview.md
 dd46e475d94a01ebfa835374c379b04a7e0129345bb14df44d0fcefb08c62ff8  ./timelines/project-framerate.md

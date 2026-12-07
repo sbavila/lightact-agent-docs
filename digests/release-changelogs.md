@@ -1,8 +1,8 @@
-# Release changelogs (LightAct 4.13 to 4.17)
+# Release changelogs (LightAct 4.13 to 4.18)
 
 ## What this section covers
 
-- Release notes for LightAct 4.13 through 4.17 (December 2025 to November 2026), one page per build: betas (B), release candidates (RC) and point releases.
+- Release notes for LightAct 4.13 through 4.18 (December 2025 to December 2026), one page per build: betas (B), release candidates (RC) and point releases. 4.18 has one build page so far, the beta 4.18.B1.
 - This digest is organised by version, newest first, then by feature area. Tickets keep their Jira number (LA4-xxxx) and a tag for the build where they appeared.
 - Features and behaviour changes are kept. Plain bug fixes are listed only when they show how something works.
 - Each build page lists only what changed since the previous build, so x.y.0 pages are short and the beta carries most of the content. The few tickets that repeat are named once per version.
@@ -21,6 +21,66 @@
 - Descriptions are developer text rewritten by AI; the page admits results are sometimes "less than ideal".
 - Status: in a Beta some tickets may still be "Testing". Requesters: 3 letter acronyms of users who asked. None listed means LightAct designed it.
 - Only tickets judged of interest to users are included.
+
+---
+
+## LightAct 4.18
+`docs/release-changelogs/lightact-4.18.md` (index, links only)
+
+Pages read:
+- `docs/release-changelogs/lightact-4.18/lightact-4.18.b1.md`: 04 December 2026, 6 Epics, 36 upgrades. Tag [B1].
+- 4.18.B1 is the only 4.18 build page. Every ticket on it has Status "Done".
+- Unclear: the B1 page does not mention the JSON-RPC API, which `docs/api/lightact-api.md` says is available in LightAct 4.18 and higher.
+
+### Image Sequence Export
+- LA4-7415 [B1]: Image Sequence Export added to the Utilities menu. The user picks the timeline, export range, objects to export and save location. Options: stop other timelines, include the last frame.
+- Epic text [B1]: opens as a modal. Choose a timeline, starting position and frame range (by frame count or timepoint), with "Include last frame". Selectable items are all viewport textured objects and virtual outputs. Optional "Stop other timelines". Save location is the Project folder or a custom path. On Start the timeline jumps to the start and the selected items render each frame. The modal shows progress, a frame countdown and Abort. Output is PNG. "Runs on all secondaries."
+- LA4-7494 [B1]: progress shows the file being processed and the export can be aborted. Each export goes in its own timestamped folder with one subfolder per selected object and a metadata file.
+- LA4-7624 [B1]: when the export starts, the selected timeline moves to the defined start time and enters Pause mode so content can load before playback begins.
+- LA4-7627 [B1]: an export started from a new, unsaved project no longer sticks at "Pending export". It stops with a warning asking the user to save the project first.
+- LA4-7626 [B1]: progress window title is no longer truncated for objects with very short names.
+- Unclear: the Epic text says PNGs save to "Export/object-name subfolders"; LA4-7494 adds a timestamped folder per export. The exact folder layout and the metadata file format are not given.
+
+### Timelines, layers and playback
+- LA4-7417 [B1]: new preference "Auto select timeline" (default: on). When on, focus moves to the timeline where Play, Previous or Next Landmark is clicked. When off, focus stays on the currently selected timeline.
+- LA4-7647 [B1]: with the playhead and video layer at 00:00:00:00 and Loop mode Normal, playback no longer jumps to the Loop In time. Only "Begin at" is honoured at first; Loop In/Out apply only after the first loop.
+- LA4-7643 [B1]: Layer On Begin and On End events fire again (they had failed to trigger).
+- LA4-7183 [B1]: ticket "Remove Connection With Alt Drag". The text only says "Enhanced viewport drag-and-drop behavior."
+- LA4-5268 [B1]: ticket "More Descriptive Tooltips For Drag Actions". No description on the page.
+
+### Assets
+- LA4-7641 [B1]: with "Automatically load the latest version" enabled, importing a new asset version into a repository holding both versioned and non-versioned assets had defaulted to "No version" instead of the newest file. Fixed.
+- LA4-7635 [B1]: the Transcode dialog (Assets, right-click an asset, Transcode) opens again after being cancelled. Before, it would not reopen until the app was restarted.
+
+### Blackmagic
+- LA4-7528 [B1]: new Blackmagic Sender node for output to Blackmagic devices, with controls for output device, resolution, frame rate, color format and latency.
+- LA4-7532 [B1]: Blackmagic Desktop Video SDK updated to 16.0.
+- LA4-7530 [B1]: deinterlacing added for Deltacast and Blackmagic inputs, so interlaced sources no longer show combing artifacts.
+- LA4-7531 [B1]: Blackmagic Receiver Display Mode settings are in smaller groups with clearer labels.
+- LA4-7529 [B1]: Blackmagic Receiver Autodetect now picks the correct format for UHD 59.94 inputs (the wrong one had cost processing time and FPS).
+
+### Deltacast
+- LA4-7109 [B1]: Deltacast VideoMaster SDK updated to 6.37.1. LA4-7110: the VideoMaster version is shown as a disabled text label above the Board dropdown in Device node > Stream.
+- LA4-6800 [B1]: Deltacast Sender applies the selected resolution and frame rate when the board supports it (it had used the incoming feed's settings). Incompatible configurations fall back to a compatible format and show a scale mismatch warning.
+- LA4-7114 [B1]: better performance when sending a Deltacast stream.
+- LA4-7112 [B1]: fixed blurred or ghosting textures on an SDI round trip (Sender node, Deltacast output, Blackmagic Teranex, Deltacast input, Receiver node).
+- LA4-7113 [B1]: a Deltacast Receiver enabled with an invalid RGB24 configuration reports the error instead of crashing LightAct.
+- LA4-7035 [B1]: Update time in Performance > Devices is measured for Deltacast Sender and Receiver nodes (it had always shown 0.000 ms).
+- LA4-7036 [B1]: Deltacast sender preview is no longer upside down for textures from Play Video (the final output was already correct). LA4-7107: Deltacast node tooltips corrected.
+
+### Projection: camera-based warp and mesh
+- LA4-7430 [B1]: camera-based warping. LightAct compares detected positions of projected points, measured by a physical camera, with their reference positions and generates a separate mesh warp for each projector.
+- LA4-7245 [B1]: Mesh Fixing adjusts mesh vertices from a point cloud to align 3D models with tracked surfaces. Controls: interpolation strength, number of neighboring points, maximum influence radius. Thickness is preserved by applying matching adjustments to hidden geometry.
+- LA4-7538 [B1]: Distance-based point cloud colors are recalculated when a project opens. The selected coloring mode is saved with the project.
+- LA4-7637 [B1]: the scale property on viewport objects is back for Cylindrical and Ortho Throwers. It had been removed.
+
+### Tracking: Iris, CalTrack, LightTrack, SICK
+- LA4-7207 [B1]: Get Data node for the Iris system, mirroring the CalTrack one. Output "Tracked points" (Vec3 array) returns all tracked points.
+- LA4-7203 [B1]: viewport objects can use an Iris system for tracking through the CalTrack settings. Marker assignments default to -1, meaning no marker assigned.
+- LA4-7202 [B1]: Iris marker visualization. Active markers can be shown as spheres in the viewport, with configurable point radius, marker ID labels and triangulation error values. Warning and Error colors are used when the triangulation error exceeds 5 mm and 10 mm.
+- LA4-7208 [B1]: unified Get Data node for the LightTrack system. It mirrors the CalTrack Get Data outputs and adds Tracked Objects as a transform array. The previous Get LightTrack Data node is deprecated; migrate to the new node.
+- LA4-6944 [B1]: LightTrack results display fixed (some nodes had a null parent).
+- LA4-6153 [B1]: SICK Camera Receiver Min Depth and Max Depth are limited to a minimum of 1. Min Depth defaults to 1.
 
 ---
 
@@ -360,6 +420,11 @@ Pages read:
 
 ## For automation and pipelines
 
+- 4.18 exists only as a beta at the copy date (4.18.B1, 04 December 2026). The API page says the JSON-RPC API is available in 4.18 and higher; the B1 changelog does not mention it.
+- Image Sequence Export (4.18.B1, Utilities menu): renders chosen viewport textured objects and virtual outputs to PNG frame by frame over a chosen range of one timeline. Each export gets a timestamped folder with one subfolder per object and a metadata file. It needs a saved project, and the changelog says it "runs on all secondaries".
+- Asset versions (4.18.B1, LA4-7641): with "Automatically load the latest version" on, a new version imported into a repository that mixes versioned and non-versioned assets loads the newest file. Before the fix it fell back to "No version".
+- Layer On Begin and On End events are fixed in 4.18.B1 (LA4-7643). The page does not say which earlier builds failed to fire them.
+- Preference "Auto select timeline" (4.18.B1, default on) decides whether clicking Play, Previous or Next Landmark on a timeline moves focus to that timeline.
 - Launch arguments: -secondary, -backup, -editor (the last two from 4.17, set LightNetRole at startup); -asio (4.16); -no_bugsplat (4.13.1, also via options.ini); -legacy.
 - OSC cue trigger (4.16): /la/playctrl/cue/X or /la/playctrl/cue/X.Y, matched against each cue's CueXYZ. A cue left at -1,-1,-1 cannot be fired by OSC or DMX, and OSC requests containing -1 are ignored.
 - DMX cues need only their enabled channels to match (4.17). Master fade also dims DMX output (4.16). sACN is Multicast only. OSC, Art-Net and sACN inputs can be muted from the menu (4.17), so check that first when triggers go silent.
@@ -368,7 +433,7 @@ Pages read:
 - Import is non-blocking and FileWatcher can be disabled for controlled imports (4.13).
 - Next to the .la file since 4.13: Logs\ (logs, console.log, videoimportsummary.json), Exports\, crashDumps\, EDID files. Autosave is gone from 4.13.2; save explicitly.
 - Logs work as an event feed: millisecond timestamps, cue triggers with source, layer and section active/inactive, timeline and TC state, every TCP/UDP/OSC message with IP and port ("Log every message", default on), device enable results. From 4.17 also computer name, IP, frame rate, update time.
-- Control nodes: Get Section, Get marker, Go to Section/Marker (current timeline only), Run on Marker, Set Timeline Master Fade/Volume/Speed Multiplier, Timeline Group get/set, Set DMX Out State, Run on Shutdown, JSON Parser and Packager, Expression, Trigger Volume. Play Video outputs Buffer and Missed.
+- Control nodes: Get Section, Get marker, Go to Section/Marker (current timeline only), Run on Marker, Set Timeline Master Fade/Volume/Speed Multiplier, Timeline Group get/set, Set DMX Out State, Run on Shutdown, JSON Parser and Packager, Expression, Trigger Volume. Play Video outputs Buffer and Missed. From 4.18.B1: Blackmagic Sender, Get Data for Iris, and a unified Get Data for LightTrack (the previous Get LightTrack Data node is deprecated).
 - LightNet: project transfer never moves assets (4.17). Only the Primary monitors Cluster presence and runs Iris. Editors need permission to request a project transfer.
 - Crossfade changed in 4.13, 4.14 and 4.17. Current model: sections only, seconds (0 = off), "Hold opacity", audio included; defaults affect only new timelines and sections.
 - 4.17 renames: Pause to Hold, Freerun & Restart to Freerun on Hold; layer Preview Only mode removed.

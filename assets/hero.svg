@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
   <title id="t">LightAct docs for agents</title>
-  <desc id="d">The LightAct 4 manual, digested so AI agents can use it. 555 pages become 21 digests and one index. Unofficial.</desc>
+  <desc id="d">The LightAct 4 manual, digested so AI agents can use it. 557 pages become 21 digests and one index. Unofficial.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0d1117"/>
@@ -32,7 +32,7 @@
 
       <g font-size="22" fill="#f2f4f7">
         <rect x="64" y="268" width="232" height="56" rx="28" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-        <text x="180" y="304" text-anchor="middle"><tspan font-weight="700" fill="#ffb224">555</tspan> manual pages</text>
+        <text x="180" y="304" text-anchor="middle"><tspan font-weight="700" fill="#ffb224">557</tspan> manual pages</text>
         <text x="322" y="304" fill="#6b7686" font-size="26">→</text>
         <rect x="362" y="268" width="196" height="56" rx="28" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
         <text x="460" y="304" text-anchor="middle"><tspan font-weight="700" fill="#ffb224">21</tspan> digests</text>

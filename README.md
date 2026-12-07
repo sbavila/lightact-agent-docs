@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="LightAct docs for agents: the LightAct 4 manual, digested so AI agents can use it. 555 manual pages, 21 digests, 1 index. Unofficial." width="100%">
+  <img src="assets/hero.svg" alt="LightAct docs for agents: the LightAct 4 manual, digested so AI agents can use it. 557 manual pages, 21 digests, 1 index. Unofficial." width="100%">
 </p>
 
-An AI agent can only help with [LightAct](https://lightact.com) as far as it knows LightAct. The LightAct 4 manual is 555 pages, which is a lot to read every time someone asks a question, and without it an agent can only guess.
+An AI agent can only help with [LightAct](https://lightact.com) as far as it knows LightAct. The LightAct 4 manual is 557 pages, which is a lot to read every time someone asks a question, and without it an agent can only guess.
 
 This repository gives an agent a short way into the whole manual:
 
@@ -94,7 +94,7 @@ Both are links back into your clone, so the skill, the digests and the manual co
 | Quick start, interface, shortcuts | 10 | [quick-start.md](digests/quick-start.md) |
 | Coming from disguise or Pixera | 7 | [transitioning-to-lightact-from-other-media-servers.md](digests/transitioning-to-lightact-from-other-media-servers.md) |
 | Launch arguments, WebUI | 2 | [miscellaneous.md](digests/miscellaneous.md) |
-| Release changelogs, 4.13 to 4.17 | 34 | [release-changelogs.md](digests/release-changelogs.md) |
+| Release changelogs, 4.13 to 4.18 | 36 | [release-changelogs.md](digests/release-changelogs.md) |
 
 Start with [digests/INDEX.md](digests/INDEX.md).
 
@@ -130,7 +130,7 @@ They are still summaries. Treat the manual as the authority and the digests as t
 
 The digests were written by AI agents, so every statement in them is checked against the manual page it cites. [`scripts/verify-digests.py`](scripts/verify-digests.py) reads each digest, pairs every line with the page named under its heading, and asks [TypeSafe](https://typesafe.ai)'s Jev model one question per line: does the page support this, contradict it, or not mention it? Any answer other than a confident "supports" is flagged for a person or an agent to read against the page.
 
-The last run is in [`verification/report.md`](verification/report.md). On 18 November 2026 it checked 1,880 statements: 1,720 were supported and 160 were flagged. Every flagged line was then read against its page. Six lines were wrong or said more than the page does, and were corrected. The rest were right, and are listed in the report with a reviewer's note.
+The last run is in [`verification/report.md`](verification/report.md). The first full run, on 18 November 2026, checked 1,880 statements: 1,720 were supported and 160 were flagged. Every flagged line was then read against its page. Six lines were wrong or said more than the page does, and were corrected. The rest were right, and are listed in the report with a reviewer's note. The check is run again at each refresh, and new flags are read the same way.
 
 What the check does not prove:
 
