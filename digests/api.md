@@ -551,8 +551,8 @@ Variables are organized into Containers:
 8. Mutation markers: `output.setMaster`, all `timeline.*` transport methods, `section.trigger` and `undo.*` carry no "Mutates state" marker even though they change state. The `system.describe` example shows `timeline.play` with `"mutates":false`. What counts as "mutates" is not defined.
 9. Undo coverage: five methods are marked "supports Undo": `timeline.create`, `timeline.delete`, `section.create`, `layer.create` and `marker.create`. `projector.create`, every update and the section, layer, marker and projector deletes are marked "Mutates state" only. The page does not say whether `undo.undo` reverts those.
 10. Request `id` values are reused across examples for different methods (6 for `project.save`, `timeline.list`, `timeline.create` and `timeline.delete`; 16 for `section.trigger` and `layer.list`; 20 for `marker.list` and `projector.list`; 21 for `marker.create` and `projector.create`; 22 for `marker.update`, `projector.update` and `projector.delete`; 23 for `marker.delete`, `output.getMaster` and `variable.list`; 24 for `output.setMaster` and `variable.list`; 28 for `variable.update` and `undo.undo`; 29 for `variable.set` and `undo.redo`). The three `variable.set` requests use ids 27, 28, 29 but only one response (id 27) is shown. These are client-chosen numbers, so this is harmless, but do not read meaning into them.
-11. Timeline parameter naming: `id` in `timeline.*`, `timelineId` in `section.*`, `layer.*`, `marker.*`.
-12. Omitted timeline means different things: in the `*.list` methods "0 or omitted" lists everything across all timelines; in create and trigger methods omitted means the active timeline.
+11. Timeline parameter naming: the `timeline.*` methods that act on an existing timeline call it `id`; `section.*`, `layer.*` and `marker.*` call it `timelineId`. `timeline.create` takes no timeline ID, only an optional `groupId`.
+12. Omitted timeline means different things: in the `*.list` methods "0 or omitted" lists everything across all timelines; in `section.create`, `layer.create`, `marker.create` and `section.trigger` an omitted `timelineId` means the active timeline. `timeline.create` has no `timelineId`; its omitted `groupId` means the group of the focused timeline (or the first group).
 13. Parameter tables: `system.performance` has an explicit "none" table. `system.ping`, `system.describe`, `project.getInfo`, `timeline.list`, `projector.list`, `output.getMaster`, `undo.undo` and `undo.redo` have no table at all.
 14. Wording: `output.getMaster` is described as returning "master volume opacity"; the field is `volume`.
 15. Terminology: the section is titled "Sections / Cues" and methods speak of "cue sections", but no field or parameter says whether a section is used as a cue. `timeline.gotoLandmark` has `cue: true` to jump "exclusively to cue sections".
@@ -566,7 +566,7 @@ Variables are organized into Containers:
 
 - No methods for assets, canvases, Canvas Maps, throwers, video screens or other Viewport objects, Output Maps, LightNet, devices, DMX, OSC or MIDI.
 - No method to rename a timeline or set its duration, to list, create, rename or delete timeline groups, or to set the Speed multiplier.
-- A layer's template can be chosen only when the layer is created (`layer.create` with `template`). No method reports which template a layer was built from, and there is no way to read or set a layer's content or mapping other than through its variables.
+- A layer's template can be chosen only when the layer is created (`layer.create` with `template`). No method reports which template a layer was built from, and no method reads or sets a layer's content or mapping directly. The only documented route into a layer is its variables, and `variable.set` lists only `float`, `int`, `bool` and `string` values.
 - No authentication, permissions, rate limits (other than `maxRate` on subscriptions) or error code list.
 
 ## For automation and pipelines
@@ -576,7 +576,7 @@ Variables are organized into Containers:
 - Call `system.describe` at startup and build against what it returns. The page has enough internal contradictions (types, version string, value encoding) that the live schema should win.
 - One request per message. JSON-RPC batch arrays are not supported yet.
 - All times are float seconds from the start of the timeline, not frames or timecode. Colors are 0.0 to 1.0 RGBA. Positions are meters, rotations are degrees.
-- IDs are integers handed out by LightAct. Get them from the `*.list` methods; create methods return `{"id": ...}`. Names are only accepted by `section.trigger` (case-insensitive).
+- IDs are integers handed out by LightAct. Get them from the `*.list` methods; create methods return `{"id": ...}`. The only method that finds an existing object by name is `section.trigger` (case-insensitive); everything else addresses objects by ID.
 - The route for feeding data into a show (text, numbers, switches from a database) is variables: find the container with `variable.list`, then push values with `variable.set` using the batch `values` map. Global Variables are container `0`; a layer's variables are in the container whose ID is the layer ID.
 - Parse variable values defensively: `variable.list` gives strings, `variable.get` and notifications give numbers.
 - Use `subscribe` instead of polling: topics `variable.changed`, `timeline.state`, `timeline.time`, `output.changed`, `layer.changed`, default 30 Hz, range 1 to 120 Hz. Only the `variable.changed` payload is documented, so log the others before relying on them.

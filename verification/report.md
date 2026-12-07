@@ -198,9 +198,9 @@ A reviewer read these against the page and found the digest correct. They come b
 - `digests/api.md:553` cites `docs/api/lightact-api.md`. Verdict: contradicts. Confidence: 0.38. Key: `315a37be5b503971`
   > Request `id` values are reused across examples for different methods (6 for `project.save`, `timeline.list`, `timeline.create` and `timeline.delete`; 16 for `section.trigger` and `layer.list`; 20 for `marker.list` and `projector.list`; 21 for `marker.create` and `projector.create`; 22 for `marker.update`, `projector.update` and `projector.delete`; 23 for `marker.delete`, `output.getMaster` and `variable.list`; 24 for `output.setMaster` and `variable.list`; 28 for `variable.update` and `undo.undo`; 29 for `variable.set` and `undo.redo`). The three `variable.set` requests use ids 27, 28, 29 but only one response (id 27) is shown. These are client-chosen numbers, so this is harmless, but do not read meaning into them.
   Reviewer: Read against the page: every request id listed is as stated, including 6 on the two new timeline methods.
-- `digests/api.md:555` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.73. Key: `e46d60df0ba5b3b6`
-  > Omitted timeline means different things: in the `*.list` methods "0 or omitted" lists everything across all timelines; in create and trigger methods omitted means the active timeline.
-  Reviewer: Read against the page: the digest line is correct.
+- `digests/api.md:554` cites `docs/api/lightact-api.md`. Verdict: supports, low confidence. Confidence: 0.76. Key: `2622397fb8d14a5b`
+  > Timeline parameter naming: the `timeline.*` methods that act on an existing timeline call it `id`; `section.*`, `layer.*` and `marker.*` call it `timelineId`. `timeline.create` takes no timeline ID, only an optional `groupId`.
+  Reviewer: Read against the page: play, pause, stop, seek, gotoLandmark and delete take `id`; `timeline.create` takes only `name` and `groupId`.
 - `digests/api.md:556` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.38. Key: `2be5e035732f4b9a`
   > Parameter tables: `system.performance` has an explicit "none" table. `system.ping`, `system.describe`, `project.getInfo`, `timeline.list`, `projector.list`, `output.getMaster`, `undo.undo` and `undo.redo` have no table at all.
   Reviewer: Read against the page: the digest line is correct.
@@ -216,9 +216,9 @@ A reviewer read these against the page and found the digest correct. They come b
 - `digests/api.md:568` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.25. Key: `485d4275263e3fd3`
   > No method to rename a timeline or set its duration, to list, create, rename or delete timeline groups, or to set the Speed multiplier.
   Reviewer: Read against the page: there is no timeline update method, no timeline group method and no speed parameter.
-- `digests/api.md:569` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.67. Key: `221ab5fb4a84e16b`
-  > A layer's template can be chosen only when the layer is created (`layer.create` with `template`). No method reports which template a layer was built from, and there is no way to read or set a layer's content or mapping other than through its variables.
-  Reviewer: Read against the page: `template` appears only on `layer.create`; `layer.list` and `layer.update` have no template, content or mapping field.
+- `digests/api.md:569` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.85. Key: `0817911e607e601f`
+  > A layer's template can be chosen only when the layer is created (`layer.create` with `template`). No method reports which template a layer was built from, and no method reads or sets a layer's content or mapping directly. The only documented route into a layer is its variables, and `variable.set` lists only `float`, `int`, `bool` and `string` values.
+  Reviewer: Read against the page: `template` appears only on `layer.create`; no layer method has a content or mapping field; `variable.set` lists float, int, bool and string.
 - `digests/api.md:570` cites `docs/api/lightact-api.md`. Verdict: not mentioned. Confidence: 0.34. Key: `ba55f74e36e303f1`
   > No authentication, permissions, rate limits (other than `maxRate` on subscriptions) or error code list.
   Reviewer: Read against the page: the digest line is correct.

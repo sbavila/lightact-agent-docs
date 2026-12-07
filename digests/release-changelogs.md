@@ -420,7 +420,7 @@ Pages read:
 
 ## For automation and pipelines
 
-- 4.18 exists only as a beta at the copy date (4.18.B1, 04 December 2026). The API page says the JSON-RPC API is available in 4.18 and higher; the B1 changelog does not mention it.
+- The manual lists one 4.18 build page at the copy date: 4.18.B1, dated 04 December 2026. The API page says the JSON-RPC API is available in 4.18 and higher; the B1 changelog does not mention it.
 - Image Sequence Export (4.18.B1, Utilities menu): renders chosen viewport textured objects and virtual outputs to PNG frame by frame over a chosen range of one timeline. Each export gets a timestamped folder with one subfolder per object and a metadata file. It needs a saved project, and the changelog says it "runs on all secondaries".
 - Asset versions (4.18.B1, LA4-7641): with "Automatically load the latest version" on, a new version imported into a repository that mixes versioned and non-versioned assets loads the newest file. Before the fix it fell back to "No version".
 - Layer On Begin and On End events are fixed in 4.18.B1 (LA4-7643). The page does not say which earlier builds failed to fire them.
